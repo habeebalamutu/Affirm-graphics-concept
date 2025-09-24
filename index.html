@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Affirm Graphics Concept - Premium Custom Designs</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+            transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+        }
+
+        :root {
+            --primary: #000000;
+            --secondary: #ffffff;
+            --accent: #333333;
+            --light-gray: #f5f5f5;
+            --medium-gray: #e0e0e0;
+            --dark-gray: #1a1a1a;
+            --text: #222222;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .dark-mode {
+            --primary: #ffffff;
+            --secondary: #121212;
+            --accent: #bbbbbb;
+            --light-gray: #1e1e1e;
+            --medium-gray: #333333;
+            --dark-gray: #080808;
+            --text: #e0e0e0;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        body {
+            background-color: var(--secondary);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .dark-mode header {
+            background: rgba(18, 18, 18, 0.95);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            font-size: 32px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 600;
+            transition: var(--transition);
+            position: relative;
+            font-size: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .theme-toggle {
+            display: none !important;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--primary);
+            margin: 0 auto;
+            width: auto;
+            height: auto;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .mobile-menu i {
+            font-size: 32px;
+            transition: transform 0.3s;
+        }
+
+        .mobile-menu.open i {
+            transform: rotate(180deg);
+        }
+
+        .mobile-menu.active {
+            display: flex;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--light-gray) 100%);
+        }
+
+        .hero-content {
+            max-width: 600px;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+            line-height: 1.2;
+            font-weight: 700;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease 0.2s forwards;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: var(--accent);
+            opacity: 0.9;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease 0.4s forwards;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 30px;
+            background: var(--primary);
+            color: var(--secondary);
+            border-radius: 0;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease 0.6s forwards;
+            position: relative;
+            overflow: hidden;
+            margin-right: 15px;
+            margin-bottom: 15px;
+            border: 2px solid var(--primary);
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.7s ease;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .designs-button {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .designs-button:hover {
+            background: var(--primary);
+            color: var(--secondary);
+        }
+
+        .hero-graphics {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50%;
+            height: 80%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .floating-shapes {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 0;
+            opacity: 0.1;
+            animation: float 8s ease-in-out infinite;
+            background: var(--primary);
+        }
+
+        .shape-1 {
+            width: 200px;
+            height: 200px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+        }
+
+        .shape-2 {
+            width: 150px;
+            height: 150px;
+            top: 60%;
+            left: 20%;
+            animation-delay: 2s;
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+        }
+
+        .shape-3 {
+            width: 100px;
+            height: 100px;
+            top: 30%;
+            left: 60%;
+            animation-delay: 4s;
+            clip-path: circle(50% at 50% 50%);
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+        }
+
+        /* Products Section */
+        .products {
+            padding: 100px 0;
+            background: var(--light-gray);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+            font-weight: 700;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 3px;
+            background: var(--primary);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title p {
+            color: var(--accent);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .product-categories {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            padding: 12px 25px;
+            margin: 0 10px 10px;
+            background: var(--secondary);
+            border: 2px solid var(--medium-gray);
+            border-radius: 0;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 14px;
+            color: var(--text);
+        }
+
+        .category-btn.active, .category-btn:hover {
+            background: var(--primary);
+            color: var(--secondary);
+            border-color: var(--primary);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .product-card {
+            background: var(--secondary);
+            border-radius: 0;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .product-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-image {
+            height: 200px;
+            background: var(--light-gray);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid var(--medium-gray);
+        }
+
+        .product-image img {
+            max-width: 100%;
+            max-height: 180px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .product-image i {
+            font-size: 50px;
+            color: var(--accent);
+            opacity: 0.5;
+        }
+
+        .image-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--accent);
+            font-size: 14px;
+        }
+
+        .image-placeholder i {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .product-info .price {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .product-info p {
+            color: var(--accent);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .order-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background: var(--primary);
+            color: var(--secondary);
+            border: none;
+            border-radius: 0;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .order-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.7s ease;
+        }
+
+        .order-btn:hover::before {
+            left: 100%;
+        }
+
+        .order-btn:hover {
+            background: var(--dark-gray);
+        }
+
+        /* E-Designs Section */
+        .e-designs-intro {
+            text-align: center;
+            padding: 40px 0;
+            background: var(--secondary);
+            border-top: 1px solid var(--medium-gray);
+            border-bottom: 1px solid var(--medium-gray);
+        }
+
+        .e-designs-intro h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .e-designs-intro p {
+            color: var(--accent);
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-size: 1.1rem;
+        }
+
+        /* Designs Gallery Section */
+        .designs-gallery {
+            padding: 80px 0;
+            background: var(--light-gray);
+            text-align: center;
+        }
+
+        .gallery-container {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .gallery-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 40px;
+            font-weight: 700;
+        }
+
+        .gallery-slider {
+            position: relative;
+            overflow: hidden;
+            height: 400px;
+            margin-bottom: 30px;
+            border: 1px solid var(--medium-gray);
+            background: var(--secondary);
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slide img {
+            max-width: 100%;
+            max-height: 300px;
+            object-fit: contain;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .slide-caption {
+            margin-top: 20px;
+            font-style: italic;
+            color: var(--accent);
+            font-size: 1.1rem;
+        }
+
+        .gallery-nav {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .nav-btn {
+            background: var(--primary);
+            color: var(--secondary);
+            border: none;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 18px;
+        }
+
+        .nav-btn:hover {
+            background: var(--accent);
+            transform: scale(1.1);
+        }
+
+        .gallery-hidden {
+            display: none;
+        }
+
+        .gallery-visible {
+            display: block;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Order Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: var(--secondary);
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            border-radius: 5px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            color: var(--text);
+        }
+
+        .modal h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .modal p {
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--accent);
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            color: var(--primary);
+        }
+
+        .contact-info-modal {
+            margin-top: 20px;
+            padding: 15px;
+            background: var(--light-gray);
+            border-left: 4px solid var(--primary);
+        }
+
+        .contact-info-modal p {
+            margin: 5px 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-info-modal i {
+            margin-right: 10px;
+            width: 20px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-gray);
+            color: var(--secondary);
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+            font-weight: 600;
+            color: var(--secondary);
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 2px;
+            background: var(--secondary);
+            bottom: 0;
+            left: 0;
+        }
+
+        .footer-column p {
+            margin-bottom: 20px;
+            opacity: 0.9;
+            color: var(--secondary);
+        }
+
+        .contact-info {
+            list-style: none;
+        }
+
+        .contact-info li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+            color: var(--secondary);
+        }
+
+        .contact-info i {
+            margin-right: 10px;
+            margin-top: 3px;
+            color: var(--secondary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 0;
+            color: var(--secondary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--secondary);
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.9;
+            font-size: 14px;
+            color: var(--secondary);
+        }
+
+        .appreciation {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 16px;
+            opacity: 0.9;
+            color: var(--secondary);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Loading Animation */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--secondary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .loader-content {
+            text-align: center;
+        }
+
+        .loader-spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid var(--light-gray);
+            border-top: 3px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .hero-graphics {
+                width: 40%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 10px 0 0 0;
+            }
+            .logo {
+                margin-bottom: 10px;
+                text-align: center;
+                width: 100%;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                font-size: 1.7rem;
+                font-weight: 700;
+                letter-spacing: 1px;
+            }
+            .mobile-menu {
+                display: flex;
+                position: static;
+                margin-bottom: 10px;
+                justify-content: center;
+                align-items: center;
+            }
+            .mobile-menu i {
+                font-size: 20px;
+            }
+            nav {
+                display: none;
+                width: 100%;
+                margin-top: 0;
+            }
+            nav.active {
+                display: block;
+            }
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            nav ul li {
+                margin: 10px 0;
+            }
+            .hero {
+                text-align: center;
+                padding-top: 100px;
+            }
+            .hero-content {
+                margin: 0 auto;
+            }
+            .hero-graphics {
+                display: none;
+            }
+            .product-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            .gallery-slider {
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-slider {
+                height: 250px;
+            }
+
+            .modal-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loader">
+        <div class="loader-content">
+            <div class="loader-spinner"></div>
+            <h2>Affirm Graphics Concept</h2>
+            <p>Loading premium designs...</p>
+        </div>
+    </div>
+
+    <!-- Order Modal -->
+    <div class="modal" id="orderModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3>Send Your Order via WhatsApp</h3>
+            <p>Send us your order details directly on WhatsApp. We'll reply as soon as possible!</p>
+            <form id="whatsappForm">
+                <label for="waName">Your Name</label>
+                <input type="text" id="waName" name="waName" required style="width:100%;padding:8px;margin-bottom:10px;">
+                <label for="waMessage">Message</label>
+                <textarea id="waMessage" name="waMessage" rows="4" required style="width:100%;padding:8px;margin-bottom:10px;"></textarea>
+                <button type="submit" class="cta-button" style="width:100%;">Send to WhatsApp</button>
+            </form>
+            <div class="contact-info-modal" style="margin-top:20px;">
+                <p><i class="fab fa-whatsapp"></i> <b>09160454187</b></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                Affirm Graphics Concept
+            </div>
+            <div class="mobile-menu" id="mobileMenuBtn">
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#designs">E-Designs</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Elevate Your Brand With Premium Custom Designs</h1>
+                <p>Transform your ideas into stunning visuals with our high-quality custom products. From mugs to frames, we bring your vision to life with precision and style.</p>
+                <a href="#products" class="cta-button">Explore Our Products</a>
+                <button class="cta-button designs-button" id="viewDesignsBtn">See Our E-Designs</button>
+            </div>
+        </div>
+        <div class="hero-graphics">
+            <div class="floating-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Premium Products</h2>
+                <p>High-quality customized products to showcase your designs in style</p>
+            </div>
+
+            <div class="product-categories">
+                <button class="category-btn active" data-category="all">All Products</button>
+                <button class="category-btn" data-category="mugs">Mugs & Bottles</button>
+                <button class="category-btn" data-category="frames">Frames</button>
+            </div>
+
+            <div class="product-grid">
+                <!-- Mug Products -->
+                <div class="product-card" data-category="mugs">
+                    <div class="product-image">
+                        <div class="image-placeholder">
+                            <i class="fas fa-mug-hot"></i>
+                            <img src="c6acfc87-c6d8-458b-9084-a41ffaad73db.jpg" alt="Normal Small Mug">
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Normal Small Mug</h3>
+                        <div class="price">₦2,500</div>
+                        <p>Perfect for your morning coffee with a custom design</p>
+                        <button class="order-btn" data-product="Normal Small Mug">Order Now</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="mugs">
+                    <div class="product-image">
+                        <div class="image-placeholder">
+                            <i class="fas fa-mug-hot"></i>
+                            <img src="6cc2751c-8e02-4454-9296-f90a0386cae7.jpg" alt="Normal Big Mug">
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Normal Big Mug</h3>
+                        <div class="price">₦3,000</div>
+                        <p>Larger size for those who need more caffeine</p>
+                        <button class="order-btn" data-product="Normal Big Mug">Order Now</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="mugs">
+                    <div class="product-image">
+                        <div class="image-placeholder">
+                            <i class="fas fa-magic"></i>
+                            <img src="6e044a63-b2b6-46ef-823e-b658e9c9d04b.jpg" alt="magic Small Mug">
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Magic Small Mug</h3>
+                        <div class="price">₦3,000</div>
+                        <p>Color-changing magic mug with your design</p>
+                        <button class="order-btn" data-product="Magic Small Mug">Order Now</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="mugs">
+                    <div class="product-image">
+                        <div class="image-placeholder">
+                            <i class="fas fa-magic"></i>
+                           <img src="1fb33067-e423-4c98-8ef1-5323251b0e70.jpg" alt="Magic Big Mug">
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Magic Big Mug</h3>
+                        <div class="price">₦3,500</div>
+                        <p>Large color-changing magic mug</p>
+                        <button class="order-btn" data-product="Magic Big Mug">Order Now</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="mugs">
+                    <div class="product-image">
+                        <div class="image-placeholder">
+                            <i class="fas fa-wine-bottle"></i>
+                            <img src="a1da6c8c-0fc2-49ae-945a-a276bcaadcf4.jpg" alt="Water Bottle">
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Water Bottle</h3>
+                        <div class="price">₦6,500</div>
+                        <p>Stay hydrated in style with a custom water bottle</p>
+                        <button class="order-btn" data-product="Water Bottle">Order Now</button>
+                    </div>
+                </div>
+
+
+
+                <!-- Frame Products -->
+                <div class="product-card" data-category="frames">
+                    <div class="product-image">
+                        <div class="image-placeholder">
+                            <i class="fas fa-image"></i>
+                          <img src="3a359e9e-2ce8-414e-8659-30fc7198db78.jpg" alt="Frame 8*10">
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Frame 8*10</h3>
+                        <div class="price">₦5,000</div>
+                        <p>Elegant frame for your 8x10 photos</p>
+                        <button class="order-btn" data-product="Frame 8*10">Order Now</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="frames">
+                    <div class="product-image">
+                        <div class="image-placeholder">
+                            <i class="fas fa-image"></i>
+                            <img src="ad40b7b8-fa49-4311-b1c1-ad0176e2e507.jpg" alt="Frame 8*12">
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Frame 8*12</h3>
+                        <div class="price">₦5,500</div>
+                        <p>Perfect frame for 8x12 photographs</p>
+                        <button class="order-btn" data-product="Frame 8*12">Order Now</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="frames">
+                    <div class="product-image">
+                        <div class="image-placeholder">
+                            <i class="fas fa-image"></i>
+                          <img src="94126a52-f14e-4a65-8366-129a88f0304b.jpg" alt="Frame 10*12">
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Frame 10*12</h3>
+                        <div class="price">₦7,000</div>
+                        <p>Spacious frame for 10x12 images</p>
+                        <button class="order-btn" data-product="Frame 10*12">Order Now</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="frames">
+                    <div class="product-image">
+                        <div class="image-placeholder">
+                            <i class="fas fa-image"></i>
+                            <img src="30f34bde-1e55-4f33-8350-881efcc3a8db.jpg" alt="Frame 12*16">
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Frame 12*16</h3>
+                        <div class="price">₦10,000</div>
+                        <p>Large frame for 12x16 artwork</p>
+                        <button class="order-btn" data-product="Frame 12*16">Order Now</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="frames">
+                    <div class="product-image">
+                        <div class="image-placeholder">
+                          <img src="f620ef92-0bac-480b-9991-0acb3f7ea62b.jpg" alt="Frame 16*20">
+                            <span>Image Space</span>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Frame 16*20</h3>
+                        <div class="price">₦13,000</div>
+                        <p>Extra large frame for 16x20 prints</p>
+                        <button class="order-btn" data-product="Frame 16*20">Order Now</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="frames">
+                    <div class="product-image">
+                        <div class="image-placeholder">
+                            <i class="fas fa-image"></i>
+                            <img src="0a37dfd2-b56d-4050-a962-70ae63587f34.jpg" alt="Frame 18*24">
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Frame 18*24</h3>
+                        <div class="price">₦16,000</div>
+                        <p>Premium large frame for 18x24 displays</p>
+                        <button class="order-btn" data-product="Frame 18*24">Order Now</button>
+                    </div>
+                </div>
+
+                
+                <!-- Customization Info Section -->
+                <div class="customize-info" style="text-align:center;padding:32px 0 16px 0;">
+                    <h3 style="font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--primary);margin-bottom:10px;">Customize Anything!</h3>
+                    <p style="color:var(--accent);font-size:1.1rem;margin-bottom:10px;">Have an idea? We can bring it to life on any product. Just bring your concept and let us create something unique for you.</p>
+                    <div style="margin-top:10px;font-size:1.1rem;">
+                        <b>Text us your idea:</b> <a href="https://wa.me/2349160454187" style="color:#25D366;text-decoration:none;font-weight:600;" target="_blank">09160454187 <i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+            <!-- E-Designs Introduction -->
+            <div class="e-designs-intro">
+                <h3>We Also Create E-Designs</h3>
+                <p>In addition to our physical products, we specialize in creating stunning digital designs for banners, social media, business cards, and more. Check out some of our recent e-design work below.</p>
+                <button class="cta-button designs-button" id="viewEDesignsBtn">See Our E-Designs</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Designs Gallery Section -->
+    <section class="designs-gallery gallery-hidden" id="designs">
+        <div class="container">
+            <div class="gallery-container">
+                <h2 class="gallery-title">Our E-Design Portfolio</h2>
+                <div class="gallery-slider">
+                    <div class="slide active">
+                        <img src="fd2d4cb7-50e6-403e-b3e4-f41014831e9d.jpg" alt="Banner Design">
+                    </div>
+                    <div class="slide">
+                        <img src="a4aa6781-677f-430f-a52c-a9f797144de9.jpg" alt="Business Card Design">
+                    </div>
+                    <div class="slide">
+                        <img src="45568266-9f24-4b4d-84b8-240c776cb9b5.jpg" alt="Social Media Design">
+                    </div>
+                    <div class="slide">
+                        <img src="55e125eb-173c-488c-b70f-bc1dc7bbb383.jpg" alt="Flyer Design">
+                    </div>
+                </div>
+                <div class="gallery-nav">
+                    <button class="nav-btn prev-btn"><i class="fas fa-chevron-left"></i></button>
+                    <button class="nav-btn next-btn"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Affirm Graphics Concept</h3>
+                    <p>We create exceptional designs that captivate your audience and elevate your brand. Your vision, our creativity.</p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/affirmgraphicsconcept?igsh=MmpqdG9ydmthb25n&utm_source=qr" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.tiktok.com/@affirmgraphicsconcept?_t=ZS-8zzdhgiYROb&_r=1" target="_blank"><i class="fab fa-tiktok"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#products">Products</a></li>
+                        <li><a href="#designs">E-Designs</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> 12 Oko Osi Street, Baby 'O' Oju Ore, Otta, Ogun State</li>
+                        <li><i class="fas fa-phone"></i> 09160454187</li>
+                        <li><i class="fas fa-envelope"></i> hamusatkhalid166@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Affirm Graphics Concept. All rights reserved.</p>
+                <p class="appreciation">We appreciate your patronage 💯💯💯</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Loading Screen
+        window.addEventListener('load', function() {
+            const loader = document.querySelector('.loader');
+            loader.style.opacity = '0';
+            setTimeout(() => {
+                loader.style.display = 'none';
+            }, 500);
+        });
+
+        // Mobile Menu Toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            document.querySelector('nav').classList.toggle('active');
+            this.classList.toggle('open');
+        });
+
+        // Order Modal & WhatsApp
+        const orderModal = document.getElementById('orderModal');
+        const orderButtons = document.querySelectorAll('.order-btn');
+        const closeModal = document.querySelector('.close-modal');
+        let lastProduct = '';
+        orderButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                lastProduct = this.getAttribute('data-product') || '';
+                orderModal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+                // Pre-fill message
+                document.getElementById('waMessage').value = `Hello, I want to order: ${lastProduct}`;
+            });
+        });
+        closeModal.addEventListener('click', function() {
+            orderModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+        window.addEventListener('click', function(e) {
+            if (e.target === orderModal) {
+                orderModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+        // WhatsApp form submit
+        document.getElementById('whatsappForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('waName').value.trim();
+            const msg = document.getElementById('waMessage').value.trim();
+            const phone = '2349160454187'; // WhatsApp number (Nigeria, no leading 0)
+            const text = encodeURIComponent(`Name: ${name}\n${msg}`);
+            window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
+        });
+
+        // Designs Gallery
+        const viewDesignsBtn = document.getElementById('viewDesignsBtn');
+        const viewEDesignsBtn = document.getElementById('viewEDesignsBtn');
+        const designsGallery = document.querySelector('.designs-gallery');
+        const slides = document.querySelectorAll('.slide');
+        const prevBtn = document.querySelector('.prev-btn');
+        const nextBtn = document.querySelector('.next-btn');
+        let currentSlide = 0;
+        let slideInterval;
+        
+        function showDesignsGallery() {
+            designsGallery.classList.remove('gallery-hidden');
+            designsGallery.classList.add('gallery-visible');
+            
+            // Scroll to gallery
+            designsGallery.scrollIntoView({ behavior: 'smooth' });
+            
+            // Start auto slide
+            startSlideShow();
+        }
+        
+        viewDesignsBtn.addEventListener('click', showDesignsGallery);
+        viewEDesignsBtn.addEventListener('click', showDesignsGallery);
+        
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[index].classList.add('active');
+            currentSlide = index;
+        }
+        
+        function nextSlide() {
+            let newIndex = currentSlide + 1;
+            if (newIndex >= slides.length) newIndex = 0;
+            showSlide(newIndex);
+        }
+        
+        function prevSlide() {
+            let newIndex = currentSlide - 1;
+            if (newIndex < 0) newIndex = slides.length - 1;
+            showSlide(newIndex);
+        }
+        
+        function startSlideShow() {
+            clearInterval(slideInterval);
+            slideInterval = setInterval(nextSlide, 5000);
+        }
+        
+        prevBtn.addEventListener('click', function() {
+            prevSlide();
+            startSlideShow();
+        });
+        
+        nextBtn.addEventListener('click', function() {
+            nextSlide();
+            startSlideShow();
+        });
+        
+        // Pause slideshow when hovering over gallery
+        designsGallery.addEventListener('mouseenter', function() {
+            clearInterval(slideInterval);
+        });
+        
+        designsGallery.addEventListener('mouseleave', function() {
+            startSlideShow();
+        });
+
+        // Category Filtering
+        document.addEventListener('DOMContentLoaded', function() {
+            const categoryButtons = document.querySelectorAll('.category-btn');
+            const productCards = document.querySelectorAll('.product-card');
+            
+            // Initialize product animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+            
+            productCards.forEach(card => {
+                observer.observe(card);
+            });
+            
+            categoryButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    categoryButtons.forEach(btn => btn.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    const category = this.getAttribute('data-category');
+                    
+                    // Show/hide products based on category
+                    productCards.forEach(card => {
+                        if (category === 'all' || card.getAttribute('data-category') === category) {
+                            card.style.display = 'block';
+                            // Re-trigger animation
+                            card.classList.remove('visible');
+                            setTimeout(() => {
+                                observer.observe(card);
+                            }, 50);
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        // Close mobile menu if open
+                        document.querySelector('nav').classList.remove('active');
+                        
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Header scroll effect
+            window.addEventListener('scroll', function() {
+                const header = document.querySelector('header');
+                if (window.scrollY > 100) {
+                    header.style.background = 'rgba(255, 255, 255, 0.98)';
+                    header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.1)';
+                } else {
+                    header.style.background = 'rgba(255, 255, 255, 0.95)';
+                    header.style.boxShadow = 'var(--shadow)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
